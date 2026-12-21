@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><title>Praktikum JavaScript</title></head>
+<body>
+  <h2>Praktikum Basic JavaScript</h2>
+  <p>Lihat hasil melalui Console (F12).</p>
+  <script>
+    // Catatan: setiap sesi dan latihan dibungkus tanda { } supaya nama variabel
+    // yang sama (nama, nilai, tugas, dst.) tidak bentrok. Variabel const tidak
+    // boleh dideklarasikan dua kali dalam lingkup yang sama.
+
+    // ==================================================================
+    // SESI 2 - Output, Variabel, dan Tipe Data
+    // ==================================================================
+    console.group("SESI 2 - Output, Variabel, dan Tipe Data");
+
+    // (a) Kode contoh dari modul
+    console.log("(a) Kode contoh modul");
+    {
+      const nama = "Alya";
+      let umur = 19;
+      let nilai = 85;
+      let aktif = true;
+
+      console.log("Nama:", nama);
+      console.log("Umur:", umur);
+      console.log("Nilai:", nilai);
+      console.log("Status aktif:", aktif);
+      console.log("Tipe nilai:", typeof nilai);
+    }
+
+    // (b) Latihan modifikasi: ganti data contoh + tambah const prodi
+    console.log("(b) Latihan modifikasi");
+    {
+      const nama = "Raka Pratama";         // data contoh buatan sendiri (ganti sesuai datamu)
+      let umur = 20;
+      let nilai = 88;
+      let aktif = true;
+      const prodi = "Teknik Informatika";  // variabel const baru
+
+      console.log("Nama:", nama);
+      console.log("Umur:", umur);
+      console.log("Nilai:", nilai);
+      console.log("Status aktif:", aktif);
+      console.log("Tipe nilai:", typeof nilai);
+      console.log("Prodi:", prodi);
+    }
+    console.groupEnd();
+
+    // ==================================================================
+    // SESI 3 - Operator dan Perhitungan Sederhana
+    // ==================================================================
+    console.group("SESI 3 - Operator dan Perhitungan Sederhana");
+
+    // (a) Kode contoh dari modul
+    console.log("(a) Kode contoh modul");
+    {
+      const tugas = 80;
+      const uts = 75;
+      const uas = 90;
+      const akhir = tugas * 0.30 + uts * 0.30 + uas * 0.40;
+
+      console.log("Nilai akhir:", akhir);  // 82.5
+      console.log("Lulus:", akhir >= 60);  // true
+    }
+
+    // (b) Latihan modifikasi: nilai UAS diubah menjadi 50
+    console.log("(b) Latihan modifikasi: UAS = 50");
+    {
+      const tugas = 80;
+      const uts = 75;
+      const uas = 50;  // semula 90
+      const akhir = tugas * 0.30 + uts * 0.30 + uas * 0.40;
+
+      // Nilai akhir turun dari 82.5 menjadi 66.5 (UAS turun 40 poin x bobot 0.40 = 16 poin).
+      // Status tetap lulus karena 66.5 masih >= 60.
+      console.log("Nilai akhir:", akhir);  // 66.5
+      console.log("Lulus:", akhir >= 60);  // true
+
+      // Mencoba operator aritmetika: +, -, *, /, dan %
+      const a = 17;
+      const b = 5;
+      console.log("a + b =", a + b);  // 22
+      console.log("a - b =", a - b);  // 12
+      console.log("a * b =", a * b);  // 85
+      console.log("a / b =", a / b);  // 3.4
+      console.log("a % b =", a % b);  // 2 (sisa bagi 17 : 5)
+    }
+    console.groupEnd();
+
+    // ==================================================================
+    // SESI 4 - Percabangan if, else if, else
+    // ==================================================================
+    console.group("SESI 4 - Percabangan if, else if, else");
+
+    // (a) Kode contoh dari modul
+    console.log("(a) Kode contoh modul");
+    {
+      const nilai = 78;
+      let kategori;
+
+      if (nilai >= 85) {
+        kategori = "A";
+      } else if (nilai >= 70) {
+        kategori = "B";
+      } else if (nilai >= 60) {
+        kategori = "C";
+      } else {
+        kategori = "D";
+      }
+
+      console.log("Nilai:", nilai);
+      console.log("Kategori:", kategori);  // B
+    }
+
+    // (b) Latihan modifikasi: uji nilai 92, 65, dan 45
+    console.log("(b) Latihan modifikasi: nilai 92, 65, dan 45");
+    {
+      const daftarNilai = [92, 65, 45];
+
+      for (let i = 0; i < daftarNilai.length; i++) {
+        const nilai = daftarNilai[i];
+        let kategori;
+
+        if (nilai >= 85) {
+          kategori = "A";
+        } else if (nilai >= 70) {
+          kategori = "B";
+        } else if (nilai >= 60) {
+          kategori = "C";
+        } else {
+          kategori = "D";
+        }
+
+        console.log("Nilai:", nilai, "| Kategori:", kategori);
+      }
+
+      // Mengapa kategorinya berbeda?
+      // Kondisi if / else if dicek dari atas ke bawah, dan yang dijalankan hanya
+      // kondisi pertama yang bernilai benar. Tiap nilai jatuh di rentang berbeda:
+      //   92 -> (>= 85) benar                                  -> A
+      //   65 -> (>= 85) salah, (>= 70) salah, (>= 60) benar    -> C
+      //   45 -> semua kondisi salah, masuk else                -> D
+    }
+    console.groupEnd();
+
+    // ==================================================================
+    // SESI 5 - Perulangan dan Fungsi Dasar
+    // ==================================================================
+    console.group("SESI 5 - Perulangan dan Fungsi Dasar");
+    {
+      function hitungDiskon(harga, persen) {
+        return harga - (harga * persen / 100);
+      }
+
+      for (let i = 1; i <= 3; i++) {
+        const harga = i * 10000;
+        const bayar = hitungDiskon(harga, 10);
+        console.log("Barang", i, "Harga:", harga, "Bayar:", bayar);
+      }
+    }
+    console.groupEnd();
+
+    // ==================================================================
+    // D. PRAKTIKUM MANDIRI - Pengolah Nilai Mahasiswa
+    // ==================================================================
+    console.group("D. PRAKTIKUM MANDIRI - Pengolah Nilai Mahasiswa");
+
+    // Program utama. Contoh pengujian: Tugas 80, UTS 70, UAS 90 -> nilai akhir 81 -> LULUS
+    {
+      const nama = "Raka Pratama";  // ganti dengan namamu
+      const tugas = 80;
+      const uts = 70;
+      const uas = 90;
+
+      // Rumus: tugas 30% + UTS 30% + UAS 40%.
+      // Hasil dibulatkan 2 desimal supaya tidak muncul galat desimal JavaScript,
+      // misalnya 59.99999999999999 padahal seharusnya tepat 60.
+      const nilaiAkhir = Math.round((tugas * 0.30 + uts * 0.30 + uas * 0.40) * 100) / 100;
+
+      let status;
+      if (nilaiAkhir >= 60) {
+        status = "LULUS";
+      } else {
+        status = "TIDAK LULUS";
+      }
+
+      console.log("Nama mahasiswa:", nama);
+      console.log("Nilai akhir:", nilaiAkhir);
+      console.log("Status kelulusan:", status);
+    }
+
+    // Pengujian tambahan: logika yang sama dibungkus fungsi agar bisa dipakai ulang
+    console.log("Pengujian tambahan");
+    {
+      function prosesNilai(nama, tugas, uts, uas) {
+        const nilaiAkhir = Math.round((tugas * 0.30 + uts * 0.30 + uas * 0.40) * 100) / 100;
+
+        let status;
+        if (nilaiAkhir >= 60) {
+          status = "LULUS";
+        } else {
+          status = "TIDAK LULUS";
+        }
+
+        console.log("Nama mahasiswa:", nama, "| Nilai akhir:", nilaiAkhir, "| Status:", status);
+      }
+
+      prosesNilai("Sinta Dewi", 50, 40, 55);    // 49 -> TIDAK LULUS
+      prosesNilai("Dimas Aditya", 60, 60, 60);  // 60 -> LULUS (tepat di batas)
+    }
+    console.groupEnd();
+  </script>
+</body>
+</html>
